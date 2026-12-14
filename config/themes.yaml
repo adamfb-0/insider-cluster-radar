@@ -1,0 +1,11 @@
+# Your own company tags (M2 Part D, optional). Used by `radar backtest --by theme`.
+#
+# Each theme lists tickers (today's SEC ticker, or one in config/ticker_overrides.yaml) or CIK
+# numbers. A company can have several themes; companies in no theme are "untagged".
+# Read every time a theme breakdown runs, so edits apply at once. Unknown tickers are reported.
+#
+# Example:
+# renewables: [ENPH, FSLR, 1463101]
+# regional_banks: [ZION, KEY]
+
+{}

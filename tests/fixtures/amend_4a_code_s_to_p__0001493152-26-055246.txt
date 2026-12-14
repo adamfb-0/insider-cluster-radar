@@ -1,0 +1,356 @@
+<SEC-DOCUMENT>0001493152-26-055246.txt : 20261203
+<SEC-HEADER>0001493152-26-055246.hdr.sgml : 20261203
+<ACCEPTANCE-DATETIME>20261203160045
+ACCESSION NUMBER:		0001493152-26-055246
+CONFORMED SUBMISSION TYPE:	4/A
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261130
+FILED AS OF DATE:		20261203
+DATE AS OF CHANGE:		20261203
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			KERBY WILLIAM
+		CENTRAL INDEX KEY:			0001447019
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4/A
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-38015
+		FILM NUMBER:		261623453
+
+	MAIL ADDRESS:	
+		STREET 1:		2494 PRINCETON COURT
+		CITY:			WESTON
+		STATE:			FL
+		ZIP:			33327
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			NextTrip, Inc.
+		CENTRAL INDEX KEY:			0000788611
+		STANDARD INDUSTRIAL CLASSIFICATION:	TRANSPORTATION SERVICES [4700]
+		ORGANIZATION NAME:           	01 Energy & Transportation
+		EIN:				271865814
+		FISCAL YEAR END:			0228
+
+	BUSINESS ADDRESS:	
+		STREET 1:		1560 SAWGRASS CORPORATE PARKWAY
+		STREET 2:		SUITE 400
+		CITY:			SUNRISE
+		STATE:			FL
+		BUSINESS PHONE:		(954) 526-9688
+
+	MAIL ADDRESS:	
+		STREET 1:		1560 SAWGRASS CORPORATE PARKWAY
+		STREET 2:		SUITE 400
+		CITY:			SUNRISE
+		STATE:			FL
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	SIGMA ADDITIVE SOLUTIONS, INC.
+		DATE OF NAME CHANGE:	20220812
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	SIGMA LABS, INC.
+		DATE OF NAME CHANGE:	20101014
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	FRAMEWAVES INC
+		DATE OF NAME CHANGE:	20010130
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4/A
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>4/A
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4/A</documentType>
+
+    <periodOfReport>2026-11-30</periodOfReport>
+
+    <dateOfOriginalSubmission>2026-12-02</dateOfOriginalSubmission>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0000788611</issuerCik>
+        <issuerName>NextTrip, Inc.</issuerName>
+        <issuerTradingSymbol>NTRP</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001447019</rptOwnerCik>
+            <rptOwnerName>KERBY WILLIAM</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>1560 SAWGRASS CORPORATE PARKWAY,</rptOwnerStreet1>
+            <rptOwnerStreet2>SUITE 400</rptOwnerStreet2>
+            <rptOwnerCity>SUNRISE</rptOwnerCity>
+            <rptOwnerState>FL</rptOwnerState>
+            <rptOwnerZipCode>33323</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+            <isOfficer>1</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle>Chief executive officer</officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>161290</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.93</value>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>1740742</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeHolding>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>11386</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>Travel &amp; Media LLC</value>
+                    <footnoteId id="F3"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeHolding>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>946236</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.93</value>
+                    <footnoteId id="F4"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>1010300</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>NextTrip Group, LLC</value>
+                    <footnoteId id="F5"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Common Stock Purchase Warrant</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F1"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>161290</value>
+                    <footnoteId id="F6"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0</value>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F6"/>
+            </exerciseDate>
+            <expirationDate>
+                <value>2031-11-30</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>161290</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>161290</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>Common Stock Purchase Warrant</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F4"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>946236</value>
+                    <footnoteId id="F6"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0</value>
+                    <footnoteId id="F4"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F6"/>
+            </exerciseDate>
+            <expirationDate>
+                <value>2031-11-30</value>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>946236</value>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>946236</value>
+                    <footnoteId id="F5"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>NextTrip Group, LLC</value>
+                    <footnoteId id="F5"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The Reporting Person was issued 161,290 units, with each unit comprised of one share of common stock of the Issuer and one warrant to purchase one share of common stock of the Issuer. The units were received in exchange for deferred salary of $150,000, representing a per unit purchase price of $0.93, of which $0.13 is attributed to the warrant pursuant to the Nasdaq allocation.</footnote>
+        <footnote id="F2">Includes shares of common stock that were acquired through quarterly dividend distributions.</footnote>
+        <footnote id="F3">The shares are beneficially owned by Travel and Media LLC (&quot;TMT&quot;). The Reporting Person is a 48% member of TMT. As such, the Reporting Person is deemed to beneficially own the shares held by TMT. The Reporting Person disclaims beneficial ownership of all securities held by TMT in excess of his pecuniary interest, if any, and this report shall not be deemed to be an admission that he is a beneficial owner of, or has a pecuniary interest in, any such excess shares for the purposes of Section 16 of the Securities Exchange Act of 1934, as amended, or for any other purpose.</footnote>
+        <footnote id="F4">The Reporting Person was issued 946,236 units, with each unit comprised of one share of common stock of the Issuer and one warrant to purchase one share of common stock of the Issuer, representing a per unit purchase price of $0.93, of which $0.13 is attributed to the warrant pursuant to the Nasdaq allocation. The units were issued pursuant to a securities purchase agreement with NextTrip Travel Group, LLC dated November 30, 2026.</footnote>
+        <footnote id="F5">The shares are beneficially owned by NextTrip Group LLC (&quot;NTG&quot;). The Reporting Person is a 50% member of NTG, and has the sole and exclusive voting and investment power over all securities owned by NTG, including the shares of the Issuer held by NTG. As such, the Reporting Person is deemed to beneficially own the shares held by NTG. The Reporting Person disclaims beneficial ownership of all securities held by NTG in excess of his pecuniary interest, if any, and this report shall not be deemed to be an admission that he is a beneficial owner of, or has a pecuniary interest in, any such excess shares for the purposes of Section 16 of the Securities Exchange Act of 1934, as amended, or for any other purpose.</footnote>
+        <footnote id="F6">The warrants are exercisable immediately upon issuance; however, the Issuer is prohibited from effecting an exercise of any warrants to the extent that such exercise would result in the number of shares of common stock beneficially owned by such holder and its affiliates exceeding 4.99% of the total number of shares of common stock outstanding immediately after giving effect to the exercise, which percentage may be increased or decreased at the holder's election not to exceed 9.99%. The exercise price of the warrants, and the number of shares of common stock underlying the warrants, will be subject to adjustment in the event of any stock dividend or split, recapitalization, reorganization or similar transaction. The exercise price of each warrant is $1.00.</footnote>
+    </footnotes>
+
+    <remarks>This amendment is being filed solely to correct an administrative error in the Transaction Codes used by the Reporting Person's Form 4 filed on December 2, 2026.</remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ William Kerby</signatureName>
+        <signatureDate>2026-12-03</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

@@ -1,0 +1,103 @@
+# SIC code -> broad sector (M2 Part D). Adjust freely; `radar detect --offline` re-applies it.
+#
+# Rules are read top to bottom and the FIRST matching range wins, so specific 4-digit
+# exceptions come before the broad ranges they sit in (e.g. pharma 2834 before chemicals 2800-2899).
+# A range is "low-high" or a single code. Codes not matched, and issuers without a SIC code, get
+# `other`. The SIC code is today's (from the current SEC company record), not necessarily the one
+# the company had at the time of an event.
+
+other: Other
+
+sectors:
+  - name: Other                 # shells: no business to classify
+    sic: ["6770", "9995", "9999"]   # blank checks (SPACs), non-operating establishments, unclassified
+
+  - name: Healthcare
+    sic:
+      - 2830-2836               # drugs, biological products
+      - "3826"                  # laboratory analytical instruments
+      - 3840-3851               # medical instruments and supplies, ophthalmic goods
+      - "5047"                  # wholesale medical equipment
+      - "5122"                  # wholesale drugs
+      - "6324"                  # hospital and medical service plans
+      - 8000-8099               # health services
+      - "8731"                  # commercial physical and biological research (mostly biotech)
+
+  - name: Real Estate
+    sic: [6500-6599, "6798"]    # real estate, REITs
+
+  - name: Energy
+    sic:
+      - 1200-1399               # coal, oil and gas extraction and services
+      - 2900-2999               # petroleum refining
+      - "3533"                  # oil and gas field machinery
+      - 4610-4619               # pipelines (crude, refined)
+      - 4920-4925               # natural gas transmission
+      - 5171-5172               # petroleum wholesale
+      - "6792"                  # oil royalty traders
+
+  - name: Utilities
+    sic: [4900-4999]            # electric, gas, water, sanitary services (after pipelines above)
+
+  - name: Financials
+    sic: [6000-6499, 6700-6799] # banks, credit, brokers, insurance, holding/investment offices
+
+  - name: Materials
+    sic:
+      - 1000-1099               # metal mining
+      - 1400-1499               # nonmetallic minerals
+      - 2400-2499               # lumber and wood
+      - 2600-2699               # paper
+      - 2800-2899               # chemicals (after pharma above)
+      - 3000-3099               # rubber and plastics
+      - 3200-3399               # stone, clay, glass, concrete; primary metals
+
+  - name: Communication
+    sic:
+      - 2710-2799               # publishing and printing
+      - 4800-4899               # telecom, broadcasting, cable
+      - 7810-7849               # motion pictures, theaters, video rental
+
+  - name: Technology
+    sic:
+      - 3570-3579               # computers and office equipment
+      - 3660-3699               # communications equipment, electronics, semiconductors
+      - 3810-3829               # instruments (navigation, measuring, control)
+      - 7370-7379               # software, data processing, computer services
+
+  - name: Consumer
+    sic:
+      - 0100-0999               # agriculture, forestry, fishing
+      - 2000-2399               # food, tobacco, textiles, apparel
+      - 2500-2599               # furniture
+      - 3100-3199               # leather
+      - 3630-3639               # household appliances
+      - 3650-3652               # household audio and video
+      - 3710-3716               # motor vehicles and parts
+      - "3751"                  # motorcycles, bicycles
+      - 3910-3915               # jewelry
+      - 3940-3949               # toys, sporting goods
+      - 5200-5999               # retail, restaurants
+      - 7000-7099               # hotels
+      - 7200-7299               # personal services
+      - 7500-7599               # auto repair, rental
+      - 7900-7999               # amusement and recreation
+      - 8200-8299               # education
+      - 8300-8399               # social services (e.g. child care)
+
+  - name: Industrials
+    sic:
+      - 1500-1799               # construction
+      - 3400-3569               # fabricated metal, industrial machinery
+      - 3580-3629               # other machinery, electrical equipment
+      - 3640-3649               # lighting
+      - 3700-3799               # transportation equipment (aerospace, ships, rail)
+      - 3830-3839               # optical instruments
+      - 3852-3999               # other instruments, misc. manufacturing
+      - 4000-4799               # transportation
+      - 5000-5199               # wholesale trade (distributors)
+      - 7300-7399               # business services (after software above)
+      - 7600-7699               # repair services
+      - 8100-8199               # legal services
+      - 8700-8799               # engineering, accounting, management (after 8731 above)
+      - 8900-8999               # services, not elsewhere classified

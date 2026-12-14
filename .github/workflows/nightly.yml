@@ -1,0 +1,70 @@
+name: nightly
+# Reconciliation against the daily index (published ~22:00 ET), the weekly ticker-map refresh,
+# pruning to 12 months, and the daily digest at 07:00 Stockholm time. Runs at 05:05 and 06:05
+# UTC so one run is at or after 07:00 Stockholm in both summer and winter time; the digest is
+# sent once per day and reconciliation skips days already done.
+on:                              # public copy: manual runs only (the live
+                                 # system runs in a private repo)
+  workflow_dispatch:
+    inputs:
+      backup:
+        description: "Also upload a dated backup of the live database"
+        type: boolean
+        default: false
+concurrency:
+  group: radar-data
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_SELL_BOT_TOKEN: ${{ secrets.TELEGRAM_SELL_BOT_TOKEN }}   # M5 sell alerts (optional)
+      TELEGRAM_SELL_CHAT_ID: ${{ secrets.TELEGRAM_SELL_CHAT_ID }}
+      RADAR_DB: data/live.sqlite
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Pull the live database
+        run: scripts/data_branch.sh pull
+      - name: Reconcile with the daily indexes
+        id: radar
+        run: uv run radar reconcile
+      - name: Prune to 12 months
+        if: ${{ !cancelled() }}
+        run: uv run radar live prune
+      - name: Daily digest
+        if: ${{ !cancelled() }}
+        run: uv run radar digest
+      - name: Push the live database
+        if: ${{ !cancelled() && hashFiles('data/live.sqlite') != '' }}
+        run: scripts/data_branch.sh push nightly
+      - name: Pick the backup name
+        id: backup
+        if: ${{ !cancelled() }}
+        run: |
+          echo "name=live-$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ inputs.backup }}" = "true" ]; then
+            echo "weekly=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Weekly backup (Sundays)
+        if: ${{ !cancelled() && steps.backup.outputs.weekly == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.backup.outputs.name }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/live.sqlite.gz
+          retention-days: 35
+      - name: Telegram notice if the workflow itself broke
+        if: ${{ failure() && steps.radar.outcome != 'failure' && env.TELEGRAM_BOT_TOKEN != '' }}
+        run: |
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Insider Radar: the nightly workflow failed outside the radar step. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

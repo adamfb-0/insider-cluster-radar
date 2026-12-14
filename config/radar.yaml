@@ -1,0 +1,213 @@
+# Insider Radar settings. Change deliberately; judge rule changes on a saved backtest sample (M2).
+
+sec:
+  requests_per_second: 5        # SEC allows 10 in total; we use 5
+  max_retries: 5                # on 429 / 5xx / network errors
+  max_consecutive_403: 3        # then stop the run
+  timeout_seconds: 30
+
+history:                        # SEC Insider Transactions Data Sets (M2 Part A)
+  page_url: https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets
+  from_year: 2016
+  available_hour_et: 22         # data sets give only a filing date; 22:00 ET is an upper bound,
+                                # replaced by the exact acceptance time where the company record has it
+
+refresh:
+  ticker_map_days: 7
+  company_record_days: 30
+  shares_outstanding_days: 7
+
+qualifying_buy:
+  codes: [P]
+  min_value_usd: 10000
+  include_10b5_1: false         # true = count 10b5-1 buys, at lower score weight
+  weight_10b5_1: 0.5
+  # Security titles that are not common stock or an equivalent. Case-insensitive regexes.
+  exclude_title_patterns:
+    - '\bpreferred\b'
+    - '\bnotes?\b'
+    - '\bwarrants?\b'
+    - '\bdebentures?\b'
+    - '\brights?\b'
+    - '\bunits?\b'
+    - '\bbeneficial interest\b'
+    - '\bclass\s+(i|s|d|t|y|r|f|p-i)\b'   # non-traded REIT / interval-fund share classes
+  # Before matching, text in parentheses and trailing 'and/with associated ... rights' are removed,
+  # so 'Common Stock (with associated preferred stock purchase rights)' still qualifies.
+  # A filing ticker that counts as "no usable ticker" (non-traded issuers).
+  unusable_tickers: ['', NONE, N/A, NA, '-', 'NOT APPLICABLE']
+  unusable_ticker_regex: '^[A-Z]{4}X$'               # mutual-fund style symbols, e.g. PAISX
+
+qualifying_sale:                # M5: discretionary sales. Title and ticker rules: qualifying_buy's.
+  codes: [S]                    # disposed (D) only
+  min_value_usd: 10000
+  # Always excluded: 10b5-1 plan sales (checkbox or footnote) and lines with a sale note
+  # (sell_to_cover, forced, non_market; see form4.SALE_NOTES and STATUS "M5 Part A").
+
+insiders:
+  count_ten_pct_owners: false
+  count_other: false
+  top_role_regex: '\b(ceo|chief executive|cfo|chief financial|chair(man|woman|person)?|co-chair)\b'
+
+event:                          # a buy event: one or more insiders buying at one issuer
+  min_insiders: 1               # every event is stored; alert thresholds are set at the M2 gate
+  window_days: 14               # max days between first and last buy of the qualifying window
+  min_total_usd: 100000
+  active_days: 30               # a buy within this many days of the previous one extends the event
+  insider_groups: [1, 2, 3, 4, 6]   # lower bounds -> groups 1 / 2 / 3 / 4-5 / 6+
+  size_bands_usd: [100000, 250000, 500000, 1000000, 2000000, 5000000, 10000000, 25000000, 100000000]
+
+sell_event:                     # M5: a sell event; same mechanics as `event`, own values
+  min_insiders: 1               # every event is stored; alert thresholds come at the M5 gate
+  window_days: 14
+  min_total_usd: 100000
+  active_days: 30
+  insider_groups: [1, 2, 3, 4, 6]
+  size_bands_usd: [100000, 250000, 500000, 1000000, 2000000, 5000000, 10000000, 25000000, 100000000]
+  buy_overlap_days: 30          # flag a sell event with a buy event this close (mixed signals)
+
+data_checks:
+  max_report_lag_days: 365      # trade date this long before the filing: excluded (typo, e.g. 2006)
+  late_report_days: 30          # flag events with a buy reported this late
+  price_ref_days: 45            # compare prices with the issuer's other Form 4 P/S/F prices
+  price_ref_fallback_days: 365  # if none within 45 days (issuers that file rarely)...
+  price_max_ratio_fallback: 10  # ...flag only 10x or more (real prices can move 3-5x in a year)
+  price_ref_codes: [P, S, F]    # market-price codes only (M = exercise price, A = award)
+  price_max_ratio: 3            # flag a buy line priced more than 3x away from that median
+  max_plausible_event_usd: 10000000000  # M5: an event total above $10B = price_suspect (typo'd
+                                # price; the largest real one since 2016 is $8.5B, TSLA 2022)
+  round_price_min_usd: 1000000  # whole-dollar price on a buy this large: offering hint
+
+market_cap:
+  max_shares_age_days: 460      # ~15 months between the share count's filing date and the event
+  concepts:                     # tried in order; first fresh value wins
+    - dei/EntityCommonStockSharesOutstanding
+    - us-gaap/CommonStockSharesOutstanding
+    - ifrs-full/NumberOfSharesOutstanding
+  ads_title_regex: '\b(ads|adss|american depositary)\b'
+  max_plausible_buy_pct: 25     # a buy above this % of est. market cap means the share count is wrong
+  max_plausible_usd: 5000000000000    # est. market cap above this is impossible: price suspect (total as price)
+
+offering:                       # IPO, follow-on, private placement: bought from the company, not on the market
+  footnote_regex: '(private placement|initial public offering|\bIPO\b|directed share program|concurrent (private )?placement|subscription agreement|securities purchase agreement|purchased (directly )?from the issuer|issued by the issuer|was issued|were issued|in the (issuer.s )?(public |registered |underwritten )?offering|units?, (each|with each))'
+
+score:
+  insider_weight: 1.0           # per insider above insider_baseline (below: negative)
+  insider_baseline: 3
+  size_weight: 1.0              # times (log10(total $) - size_offset_log10)
+  size_offset_log10: 4          # $10k = 0
+  top_role_bonus: 2.0           # CEO, CFO or Chair participates
+  holdings_weight: 5.0          # times average holdings increase (capped)
+  holdings_cap: 1.0             # 100%
+  mcap_pct_weight: 1.0          # per 1% of estimated market cap
+  mcap_pct_cap: 3.0
+
+sell_score:                     # M5: as `score`; holdings = average share of holdings sold
+  insider_weight: 1.0
+  insider_baseline: 3
+  size_weight: 1.0
+  size_offset_log10: 4
+  top_role_bonus: 2.0
+  holdings_weight: 5.0
+  holdings_cap: 1.0
+  mcap_pct_weight: 1.0
+  mcap_pct_cap: 3.0
+
+prices:                         # manual price CSVs (M2 Part B) and returns
+  inbox: inbox/prices           # drop <TICKER>.csv here (MAX history), plus SPY.csv
+  benchmark: SPY
+  overrides: config/ticker_overrides.yaml
+  current_file_days: 30         # a file ending within this many days counts as today's listing
+  horizons_days: [5, 20, 60, 120]   # trading days after entry
+  close_time_et: "16:00"        # entry = first close strictly after qualified_at
+  early_close_time_et: "13:00"  # day after Thanksgiving, Dec 24, Jul 3 (conservative)
+  jump_warn_up: 0.8             # one-day close change flagged as a possible unadjusted split
+  jump_warn_down: -0.45
+  entry_gap_warn_days: 10       # warn when the entry close is this many days after qualifying
+
+alpaca:                         # daily closes from Alpaca's free market data API (approved 2026-12-07)
+  base_url: https://data.alpaca.markets
+  start: "2016-01-01"           # the free plan's history starts in 2016
+  feed: sip                     # all US exchanges; free for data older than 15 minutes
+  adjustment: split             # price-only, like the CSV import (no dividends)
+  requests_per_minute: 150      # Basic plan allows 200
+  max_retries: 5
+  timeout_seconds: 30
+  probe_dir: scratch/alpaca_probe  # raw JSON saved by `radar prices probe` (git-ignored)
+  compare_tolerance: 0.01       # relative close difference counted as a mismatch vs a CSV
+  refetch_days: 7               # `radar prices fetch` skips issuers fetched this recently (resume)
+
+backtest:                       # M2 Part C. Samples are chosen and saved before any returns are shown.
+  min_insiders: 3               # default; --min-insiders 1 or 2 for wider samples
+  # Events excluded from samples by default (--include X adds one back, --exclude X adds one).
+  # Choices: possible_offering, price_suspect, sub_dollar, late_report, foreign_private_issuer
+  exclude: [possible_offering, price_suspect, sub_dollar]
+  sub_dollar_price: 1.0         # sub_dollar = average buy price (Form 4) below this
+  min_priced: 30                # fewer priced events: "too small to conclude anything"
+  rank_horizon: 60              # trading days; best/worst 5 and the per-stock view use it
+  reports_dir: reports
+  # Other benchmarks a backtest can compare against (`radar backtest --benchmark IWM`); fetched
+  # from Alpaca with every `radar prices fetch`. Stored returns stay vs prices.benchmark (SPY).
+  compare_benchmarks: [IWM]     # IWM = iShares Russell 2000 ETF (small caps)
+
+categories:                     # M2 Part D: per-event groups, stored in buy_events.categories at detection
+  sectors: config/sectors.yaml  # SIC -> sector (today's SIC code)
+  themes: config/themes.yaml    # optional tags by ticker or CIK; read when --by theme runs
+  # Group boundaries: value < first bound -> first label; each later bound starts the next label.
+  market_cap_usd: [300000000, 2000000000, 10000000000]    # from the estimate (insider price)
+  market_cap_labels: [micro, small, mid, large]
+  cluster_size: [1, 2, 3, 4, 5]                            # insiders -> 1 / 2 / 3 / 4 / 5+
+  total_value_usd: [500000, 2000000]
+  total_value_labels: ["<$500k", "$500k-$2M", "$2M+"]
+  buy_pct: [0.1, 1.0]                                      # total / est. market cap, in %
+  buy_pct_labels: ["<0.1%", "0.1-1%", "1%+"]
+  holdings_increase: [0.2, 0.5]                            # average per-insider increase (capped at 1)
+  holdings_increase_labels: ["<20%", "20-50%", "50%+"]
+  sale_pct: [0.1, 1.0]                                     # M5 sells: total / est. market cap, in %
+  sale_pct_labels: ["<0.1%", "0.1-1%", "1%+"]
+  holdings_sold: [0.1, 0.3]                                # M5 sells: average share of holdings sold
+  holdings_sold_labels: ["<10%", "10-30%", "30%+"]
+  # CEO or CFO among the event's insiders (Chair alone does not count here)
+  ceo_cfo_regex: '\b(ceo|cfo|chief\s+exec\w*|chief\s+financ\w*|principal\s+(executive|financial)\s+officer|c\.e\.o|c\.f\.o)\b'
+  market_mood_days: 200         # SPY close vs its N-day average at the entry close (from stored SPY closes)
+
+breakdowns:                     # M2 Part D: radar backtest --sample X --by <category>
+  min_group_priced: 20          # fewer priced events in a group: "too few", no averages
+  bootstrap_resamples: 10000    # 90% interval of the mean return vs SPY (percentile bootstrap)
+  bootstrap_seed: 42
+  interval: 0.90
+  holdout_earlier_share: 0.6667 # --holdout: earlier 2/3 of the sample's events (by date) finds the
+                                # pattern, the later 1/3 must confirm it
+
+alerts:                         # M3 (your choices, 2026-12-08). Informational; not a buy signal.
+  cluster_min_insiders: 3       # label "Cluster buy": 3+ directors/officers
+  large_min_total_usd: 5000000  # label "Large buy": $5M+ of counted buys, all public
+  exclude: [possible_offering, price_suspect, sub_dollar]   # as backtest.exclude
+  sub_dollar_price: 1.0
+  max_age_hours: 72             # no alert if the event's newest filing is older (first run, outages)
+  max_members_shown: 8
+  digest_timezone: Europe/Stockholm
+  digest_hour: 7                # the digest goes out at the first run at or after 07:00 local
+  digest_top: 10
+  health_no_poll_hours: 6       # checked on weekdays from 12:00 to 23:59 ET (polls start 06:00)
+  health_max_parse_failure_rate: 0.02
+  health_repeat_hours: 6        # the same health problem is re-sent at most this often
+
+sell_alerts:                    # M5 Part D (your choices, 2026-12-12). Informational; not a signal.
+  conviction_min_insiders: 3    # "Conviction sell": 3+ directors/officers...
+  conviction_min_holdings_sold: 0.3   # ...who sold on average 30%+ of their holdings
+  big_min_total_usd: 5000000    # "Big sell": $5M+ of counted sales...
+  big_max_insiders: 2           # ...by 1-2 insiders (3+ is the conviction alert's ground)
+  exclude: [price_suspect, sub_dollar]   # as the sell backtests
+  sub_dollar_price: 1.0
+  max_age_hours: 72
+  # Sent by a separate bot: TELEGRAM_SELL_BOT_TOKEN, and TELEGRAM_SELL_CHAT_ID (or, if unset,
+  # TELEGRAM_CHAT_ID). Without the sell token, sell alerts are printed only (dry run).
+  digest: true                  # a daily sell digest to the sell bot, at alerts.digest_hour
+
+live:                           # M3: the slim live database on the `data` branch
+  keep_days: 365                # filings, events and alerts kept (by acceptance / last buy)
+  feed_max_pages: 60            # the feed holds about 5,100 rows (M0); 60 pages is all of it
+  feed_overlap_pages: 1         # pages read after the first page with a stored filing
+  reconcile_lookback_days: 14
+  issuer_data_days: 60          # fetch company records/shares only for events this recent

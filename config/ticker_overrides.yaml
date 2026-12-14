@@ -1,0 +1,3 @@
+# Map a price file's ticker (file name without .csv) to an SEC issuer CIK, when the import
+# reports the ticker as unknown, ambiguous or changed. Example:
+#   FB: 1326801        # Meta Platforms' history saved as FB.csv

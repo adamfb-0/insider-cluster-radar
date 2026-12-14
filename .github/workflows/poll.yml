@@ -1,0 +1,44 @@
+name: poll
+# Every 15 minutes during EDGAR filing hours, 06:00-22:00 ET (10:00-03:59 UTC covers both
+# summer and winter time). Cron is UTC. GitHub may start scheduled runs a few minutes late.
+# 15 while the repo is private (2,000 free Actions minutes a month); 10 once it is public.
+on:                              # public copy: manual runs only (the live
+                                 # system runs in a private repo)
+  workflow_dispatch:
+concurrency:
+  group: radar-data          # shared with nightly: runs never overlap
+  cancel-in-progress: false
+permissions:
+  contents: write            # push the data branch
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_SELL_BOT_TOKEN: ${{ secrets.TELEGRAM_SELL_BOT_TOKEN }}   # M5 sell alerts (optional)
+      TELEGRAM_SELL_CHAT_ID: ${{ secrets.TELEGRAM_SELL_CHAT_ID }}
+      RADAR_DB: data/live.sqlite
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Pull the live database
+        run: scripts/data_branch.sh pull
+      - name: Poll the feed, detect, alert
+        id: radar
+        run: uv run radar poll
+      - name: Push the live database
+        if: ${{ !cancelled() && hashFiles('data/live.sqlite') != '' }}
+        run: scripts/data_branch.sh push poll
+      # The radar step sends its own (rate-limited) health alerts; this covers the other steps.
+      - name: Telegram notice if the workflow itself broke
+        if: ${{ failure() && steps.radar.outcome != 'failure' && env.TELEGRAM_BOT_TOKEN != '' }}
+        run: |
+          curl -sS -o /dev/null -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+            --data-urlencode "text=⚠️ Insider Radar: the poll workflow failed outside the radar step. ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
